@@ -1,0 +1,2 @@
+# hoshinoai
+Idk
