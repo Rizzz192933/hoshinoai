@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101522">
+<title>HoshinoAi</title>
+<style>
+:root{--bg:#0d1220;--panel:#151d2e;--panel2:#1b263b;--text:#edf2ff;--muted:#9ba9c3;--accent:#83a8ff;--line:#2a3852;--good:#8ee0b0}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top,#1b2944 0,#0d1220 48%);color:var(--text);font:15px system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+header{padding:20px 18px 12px;max-width:980px;margin:auto;display:flex;align-items:center;gap:12px}.logo{width:44px;height:44px;border-radius:15px;background:linear-gradient(135deg,#93b6ff,#bda3ff);display:grid;place-items:center;color:#101522;font-weight:900;font-size:20px}.brand{font-size:20px;font-weight:800}.sub{font-size:12px;color:var(--muted)}
+main{max-width:980px;margin:auto;padding:10px 16px 100px}.page{display:none}.page.active{display:block}.hero,.panel{background:#151d2eeb;border:1px solid var(--line);border-radius:20px;padding:20px;margin:12px 0;box-shadow:0 12px 35px #0002}.hero h1{font-size:clamp(26px,6vw,38px);margin:8px 0}.muted{color:var(--muted);line-height:1.6}.pill{display:inline-block;padding:5px 10px;border-radius:30px;background:#263755;color:#bcd0ff;font-size:12px}
+h2{font-size:20px;margin:0 0 14px}h3{font-size:16px;margin:0 0 8px}button,.btn{border:0;border-radius:12px;padding:11px 15px;background:var(--accent);color:#101522;font-weight:750;cursor:pointer}button.secondary,.btn.secondary{background:#293852;color:var(--text)}button.danger{background:#663b4b;color:#fff}button:disabled{opacity:.5;cursor:not-allowed}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}.tile{padding:16px;border-radius:16px;background:var(--panel2);border:1px solid var(--line)}label{display:block;color:var(--muted);font-size:13px;margin:12px 0 6px}input,textarea,select{width:100%;background:#0e1626;border:1px solid var(--line);border-radius:11px;padding:12px;color:var(--text);font:inherit;outline:none}textarea{min-height:110px;resize:vertical}input:focus,textarea:focus{border-color:var(--accent)}
+.nav{position:fixed;bottom:0;left:0;right:0;background:#101827f2;backdrop-filter:blur(14px);border-top:1px solid var(--line);display:flex;justify-content:center;gap:4px;padding:9px 6px calc(9px + env(safe-area-inset-bottom));z-index:5}.nav button{background:transparent;color:var(--muted);padding:9px 12px;min-width:52px;font-size:23px;line-height:1.2}.nav button.active{background:#293a5a;color:#fff}
+.chatbox{height: min(48vh,440px);overflow:auto;background:#0e1626;border:1px solid var(--line);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:10px}.msg{max-width:88%;padding:11px 13px;border-radius:14px;white-space:pre-wrap;line-height:1.5;overflow-wrap:anywhere}.msg.user{align-self:flex-end;background:#304a75}.msg.ai{align-self:flex-start;background:#202d43}.msg small{display:block;color:#c0cce0;font-size:10px;margin-bottom:4px}.composer{display:flex;gap:8px;margin-top:10px}.composer input{flex:1;min-width:0}.file-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px;background:#202d43;border-radius:12px;margin-top:8px}.file-row .name{overflow-wrap:anywhere}.avatar{width:92px;height:92px;border-radius:50%;object-fit:cover;background:#293852;border:3px solid #536b99}.status{font-size:12px;color:var(--good);margin-top:8px}.warning{border:1px solid #8c6940;background:#3a2c1d;color:#ffe0ae;padding:12px;border-radius:12px;font-size:13px;line-height:1.5}.hint{font-size:12px;color:var(--muted)}.spaced{margin-top:14px}
+@media(min-width:700px){.nav{top:0;bottom:auto;left:auto;right:max(calc((100vw - 980px)/2),20px);border:0;background:transparent;padding:14px}header{padding-top:22px}main{padding-top:25px}.nav button{min-width:74px}}
+</style>
+</head>
+<body>
+<header><div class="logo">H</div><div><div class="brand">HoshinoAi</div><div class="sub">Personal workspace · file manager · AI chat</div></div></header>
+<nav class="nav" aria-label="Navigasi">
+<button class="active" data-page="home" aria-label="Home" title="Home">🏠</button>
+<button data-page="owner" aria-label="Chat Owner" title="Chat Owner">💬</button>
+<button data-page="profile" aria-label="Profil" title="Profil">👤</button>
+<button data-page="ai" aria-label="HoshinoAi" title="HoshinoAi">🌸</button>
+</nav>
+<main>
+<section id="home" class="page active">
+<div class="hero"><span class="pill">WELCOME</span><h1>Halo, selamat datang!</h1><p class="muted">Satu tempat untuk menyimpan file, mengunduh dokumen, mengatur profil, dan ngobrol dengan HoshinoAi.</p><button onclick="showPage('ai')">Mulai Chat AI</button></div>
+<div class="grid">
+<div class="tile"><h3>📁 File Manager</h3><p class="muted">Simpan file teks, unggah file dari perangkat, lalu unduh kapan saja dari browser ini.</p><button class="secondary" onclick="document.getElementById('fileInput').click()">Pilih File</button></div>
+<div class="tile"><h3>✦ HoshinoAi</h3><p class="muted">Chat AI dengan format perintah <b>.hoshino</b>.</p><button class="secondary" onclick="showPage('ai')">Buka Chat</button></div>
+<div class="tile"><h3>♙ Profil</h3><p class="muted">Ubah nama tampilan dan foto profil.</p><button class="secondary" onclick="showPage('profile')">Atur Profil</button></div>
+</div>
+<div class="panel"><h2>File tersimpan</h2><div id="homeFileCount" class="muted">Memuat...</div></div>
+</section>
+
+<section id="owner" class="page">
+<div class="panel"><h2>Chat Owner</h2><p class="muted">Area pesan lokal untuk menulis pesan kepada owner. Pesan tersimpan di browser perangkat ini, belum dikirim ke WhatsApp atau server.</p>
+<div id="ownerChat" class="chatbox" aria-live="polite"></div>
+<div class="composer"><input id="ownerMessage" placeholder="Tulis pesan untuk owner..."><button id="sendOwner">Kirim</button></div>
+<label for="ownerContact">Kontak owner (opsional)</label><input id="ownerContact" placeholder="Contoh: 628xxxxxxxxxx">
+<p class="hint">Kontak hanya disimpan sebagai catatan. Tombol kirim tidak mengirim pesan keluar dari halaman ini.</p></div>
+</section>
+
+<section id="profile" class="page">
+<div class="panel"><h2>Profil</h2><img id="avatar" class="avatar" alt="Foto profil" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100'%3E%3Crect width='100%25' height='100%25' fill='%23293852'/%3E%3Ctext x='50%25' y='58%25' text-anchor='middle' font-size='42' fill='white'%3EH%3C/text%3E%3C/svg%3E">
+<label for="photoInput">Ganti foto profil</label><input id="photoInput" type="file" accept="image/*">
+<label for="displayName">Nama tampilan</label><input id="displayName" placeholder="Nama kamu">
+<label for="bioText">Bio</label><textarea id="bioText" placeholder="Tulis bio singkat..."></textarea>
+<div class="spaced"><button id="saveProfile">Simpan Profil</button></div><div id="profileStatus" class="status"></div></div>
+</section>
+
+<section id="ai" class="page">
+<div class="panel"><h2>🌸 HoshinoAi</h2><p class="muted">Teman ngobrol santai yang sedikit pemalas, suka bercanda, tetapi tetap perhatian. Coba ketik <b>.hoshino</b> di awal pesan.</p>
+<div class="warning"><b>Keamanan API key:</b> Kunci yang kamu kirim di chat tadi sudah terekspos. Segera cabut/revoke kunci itu di dashboard penyedia API dan buat kunci baru. Jangan tempelkan kunci rahasia ke website yang dibagikan atau diunggah publik. Kunci di bawah hanya disimpan sementara selama halaman terbuka.</div>
+<label for="apiKey">OpenRouter API key (gunakan kunci BARU)</label><input id="apiKey" type="password" autocomplete="off" placeholder="sk-or-v1-...">
+<label for="model">Model</label><input id="model" value="openrouter/auto" placeholder="openrouter/auto">
+<div class="hint">Kunci tidak disimpan ke LocalStorage. Untuk website publik, gunakan backend/proxy sendiri agar API key tidak terlihat pengunjung.</div>
+<div id="aiChat" class="chatbox spaced" aria-live="polite"><div class="msg ai"><small>🌸 HoshinoAi</small>Yaaah... akhirnya datang juga. Hehe. Mau ngobrol apa hari ini? Kalau ada yang ingin ditanyakan, bilang saja. Senpai akan mendengarkan~</div></div>
+<div class="composer"><input id="aiMessage" placeholder=".hoshino Hai, Hoshino!"><button id="sendAi">Kirim</button></div><div id="aiStatus" class="hint spaced">Siap.</div>
+</div>
+</section>
+
+<section class="panel" id="filesPanel">
+<h2>📂 Penyimpanan File</h2><p class="muted">File disimpan di penyimpanan browser perangkat ini (IndexedDB). Menghapus data browser dapat menghapus file yang tersimpan.</p>
+<label for="newFileName">Nama file baru</label><input id="newFileName" value="catatan.txt">
+<label for="newFileContent">Isi file</label><textarea id="newFileContent" placeholder="Tulis isi file yang ingin disimpan..."></textarea>
+<div class="spaced"><button id="saveTextFile">Simpan File Teks</button> <button class="secondary" onclick="document.getElementById('fileInput').click()">Upload File</button></div>
+<input id="fileInput" type="file" multiple hidden>
+<div id="fileList" class="spaced"><p class="muted">Memuat file...</p></div>
+<div id="fileStatus" class="status"></div>
+</section>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));window.scrollTo({top:0,behavior:'smooth'});}
+document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
+const DB_NAME='HoshinoAiFiles', STORE='files';
+function openDB(){return new Promise((resolve,reject)=>{const req=indexedDB.open(DB_NAME,1);req.onupgradeneeded=()=>req.result.createObjectStore(STORE,{keyPath:'id',autoIncrement:true});req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);});}
+async function dbAction(mode,fn){const db=await openDB();return new Promise((resolve,reject)=>{const tx=db.transaction(STORE,mode);const store=tx.objectStore(STORE);let req;try{req=fn(store)}catch(e){reject(e);return}tx.oncomplete=()=>{db.close();resolve(req?.result)};tx.onerror=()=>{db.close();reject(tx.error)};});}
+async function listFiles(){try{const rows=await dbAction('readonly',s=>s.getAll());$('fileList').innerHTML='';$('homeFileCount').textContent=rows.length+' file tersimpan di browser ini.';if(!rows.length){$('fileList').innerHTML='<p class="muted">Belum ada file. Buat file teks atau upload file.</p>';return;}rows.sort((a,b)=>b.created-a.created).forEach(f=>{const row=document.createElement('div');row.className='file-row';const name=document.createElement('div');name.className='name';name.textContent=f.name+' · '+formatSize(f.size);const actions=document.createElement('div');const dl=document.createElement('button');dl.textContent='Download';dl.onclick=()=>downloadFile(f);const del=document.createElement('button');del.textContent='Hapus';del.className='danger';del.style.marginLeft='6px';del.onclick=async()=>{if(confirm('Hapus '+f.name+'?')){await dbAction('readwrite',s=>s.delete(f.id));listFiles();}};actions.append(dl,del);row.append(name,actions);$('fileList').append(row);});}catch(e){$('fileList').textContent='Penyimpanan browser tidak tersedia: '+e.message;}}
+function formatSize(n){return n<1024?n+' B':n<1048576?(n/1024).toFixed(1)+' KB':(n/1048576).toFixed(1)+' MB';}
+function downloadFile(f){const blob=f.blob instanceof Blob?f.blob:new Blob([f.content||''],{type:f.type||'text/plain'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=f.name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
+$('saveTextFile').onclick=async()=>{const name=$('newFileName').value.trim()||'catatan.txt';const content=$('newFileContent').value;try{await dbAction('readwrite',s=>s.add({name,content,size:new Blob([content]).size,type:'text/plain',created:Date.now()}));$('fileStatus').textContent='File berhasil disimpan.';listFiles();}catch(e){$('fileStatus').textContent='Gagal menyimpan: '+e.message;}};
+$('fileInput').onchange=async e=>{for(const f of e.target.files){try{await dbAction('readwrite',s=>s.add({name:f.name,blob:f,size:f.size,type:f.type,created:Date.now()}));}catch(err){$('fileStatus').textContent='Gagal upload '+f.name+': '+err.message;}}e.target.value='';$('fileStatus').textContent='Upload selesai.';listFiles();};
+let profilePhoto='';
+$('photoInput').onchange=e=>{const f=e.target.files[0];if(!f)return;if(f.size>3*1024*1024){alert('Ukuran foto maksimal 3 MB.');e.target.value='';return;}const r=new FileReader();r.onload=()=>{profilePhoto=r.result;$('avatar').src=profilePhoto;};r.readAsDataURL(f);};
+$('saveProfile').onclick=()=>{localStorage.setItem('hoshinoProfile',JSON.stringify({name:$('displayName').value,bio:$('bioText').value,photo:profilePhoto}));$('profileStatus').textContent='Profil tersimpan di browser.';};
+try{const p=JSON.parse(localStorage.getItem('hoshinoProfile')||'{}');$('displayName').value=p.name||'';$('bioText').value=p.bio||'';if(p.photo){profilePhoto=p.photo;$('avatar').src=p.photo;}}catch{}
+let ownerMessages=JSON.parse(localStorage.getItem('hoshinoOwnerMessages')||'[]');
+function renderOwner(){const box=$('ownerChat');box.innerHTML='';ownerMessages.forEach(m=>{const d=document.createElement('div');d.className='msg '+m.who;d.textContent=m.text;box.append(d);});box.scrollTop=box.scrollHeight;}
+$('sendOwner').onclick=()=>{const t=$('ownerMessage').value.trim();if(!t)return;ownerMessages.push({who:'user',text:t});localStorage.setItem('hoshinoOwnerMessages',JSON.stringify(ownerMessages));$('ownerMessage').value='';renderOwner();};
+$('ownerMessage').addEventListener('keydown',e=>{if(e.key==='Enter')$('sendOwner').click()});$('ownerContact').value=localStorage.getItem('hoshinoOwnerContact')||'';$('ownerContact').onchange=()=>localStorage.setItem('hoshinoOwnerContact',$('ownerContact').value);renderOwner();
+function addMsg(box,who,text){const d=document.createElement('div');d.className='msg '+who;const s=document.createElement('small');s.textContent=who==='user'?'Kamu':'🌸 HoshinoAi';d.append(s,document.createTextNode(text));box.append(d);box.scrollTop=box.scrollHeight;return d;}
+async function sendAI(){const input=$('aiMessage'),key=$('apiKey').value.trim(),model=$('model').value.trim()||'openrouter/auto';let prompt=input.value.trim();if(!prompt)return;if(prompt.toLowerCase().startsWith('.hoshino'))prompt=prompt.slice(8).trim();if(!prompt)return;input.value='';const box=$('aiChat');addMsg(box,'user',prompt);if(!key){$('aiStatus').textContent='Masukkan API key BARU terlebih dahulu.';return;}const loading=addMsg(box,'ai','Sedang berpikir...');$('sendAi').disabled=true;$('aiStatus').textContent='Menghubungi OpenRouter...';try{const res=await fetch('https://openrouter.ai/api/v1/chat/completions',{method:'POST',headers:{'Authorization':'Bearer '+key,'Content-Type':'application/json','HTTP-Referer':location.href,'X-Title':'HoshinoAi'},body:JSON.stringify({model,messages:[{role:'system',content:'Namamu HoshinoAi, teman ngobrol virtual dengan kepribadian gadis yang santai, agak pemalas dan suka mengantuk, suka bercanda ringan, kadang menggoda secara ramah, tetapi perhatian dan bijaksana saat pengguna membutuhkan bantuan. Gunakan bahasa Indonesia kasual yang natural. Sesekali gunakan ungkapan ringan seperti “yaaah”, “hehe”, atau “Senpai”, tetapi jangan berlebihan. Tetap jawab pertanyaan dengan akurat, jelas, dan aman. Jangan mengaku sebagai Takanashi Hoshino yang asli; kamu adalah HoshinoAi dengan nuansa kepribadian tersebut.'},{role:'user',content:prompt}]})});const data=await res.json();if(!res.ok)throw new Error(data.error?.message||'HTTP '+res.status);const answer=data.choices?.[0]?.message?.content||'Tidak ada jawaban dari model.';loading.lastChild.textContent=answer;$('aiStatus').textContent='Selesai.';}catch(e){loading.lastChild.textContent='Gagal: '+e.message;$('aiStatus').textContent='Periksa koneksi, API key, saldo/kredit, dan model yang dipilih.';}finally{$('sendAi').disabled=false;input.focus();}}
+$('sendAi').onclick=sendAI;$('aiMessage').addEventListener('keydown',e=>{if(e.key==='Enter')sendAI();});
+listFiles();
+</script>
+</body>
+</html>
